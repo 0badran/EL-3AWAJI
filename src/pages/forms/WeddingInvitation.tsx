@@ -135,12 +135,13 @@ export default function WeddingInvitation() {
 			isRequired: true,
 		},
 		{
-			name: "image",
+			name: "file",
 			label: "ارفاق دعوة الزواج !",
 			placeholder: "اختر المدينة هنا ...",
 			type: "file",
 			accept: "image/png, image/jpeg, application/pdf",
 			tabId: 2,
+			isRequired: true,
 		},
 	];
 
@@ -168,6 +169,8 @@ export default function WeddingInvitation() {
 			]}
 			tabs={tabs}
 			info={info}
+			route="/wedding-invitations"
+			isFile
 		/>
 	);
 }

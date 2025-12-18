@@ -5,17 +5,12 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-import type { AnyFieldApi } from "@tanstack/react-form";
 import { CalendarIcon } from "lucide-react";
 import { useState } from "react";
 import type { AppFormField } from "./AppForm";
 import FieldWrapper from "./FieldWrapper";
 
-export default function DateField({
-	field,
-}: {
-	field: AppFormField & AnyFieldApi;
-}) {
+export default function DateField({ field }: { field: AppFormField }) {
 	const [open, setOpen] = useState(false);
 
 	return (
@@ -26,8 +21,8 @@ export default function DateField({
 						variant="outline"
 						className="w-full bg-wallpaper text-gray md:h-12 lg:h-14 justify-between font-normal"
 					>
-						{field.state.value
-							? new Date(field.state.value).toLocaleDateString()
+						{field.value
+							? new Date(field.value as string).toLocaleDateString()
 							: field.placeholder}
 						<CalendarIcon className="text-gray" />
 					</Button>
@@ -37,11 +32,13 @@ export default function DateField({
 					<Calendar
 						mode="single"
 						captionLayout="dropdown"
-						selected={
-							field.state.value ? new Date(field.state.value) : undefined
-						}
+						selected={field.value ? new Date(field.value as string) : undefined}
 						onSelect={(d) => {
-							field.handleChange(d?.toISOString() || "");
+							field.handleChange?.(
+								`${d?.getFullYear()}-${
+									(d?.getMonth() ?? 0) + 1
+								}-${d?.getDate()}`
+							);
 							setOpen(false);
 						}}
 					/>

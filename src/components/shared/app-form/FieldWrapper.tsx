@@ -1,6 +1,5 @@
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import type { AnyFieldApi } from "@tanstack/react-form";
 import type { AppFormField } from "./AppForm";
 
 export default function FieldWrapper({
@@ -8,7 +7,7 @@ export default function FieldWrapper({
 	className,
 	field,
 }: {
-	field: AnyFieldApi & AppFormField;
+	field: AppFormField;
 	className?: string;
 	children: React.ReactNode;
 }) {
@@ -31,14 +30,8 @@ export default function FieldWrapper({
 
 			{children}
 
-			{field && field.state.meta.isTouched && !field.state.meta.isValid && (
-				<em className="text-destructive text-xs">
-					{field.state.meta.errors.join(", ")}
-				</em>
-			)}
-
-			{field && field.state.meta.isValidating && (
-				<span className="text-xs">جاري التحقق من البيانات ...</span>
+			{field.isRequired && !field.value && field.isTouched && (
+				<em className="text-destructive text-xs">هذا الحقل مطلوب</em>
 			)}
 		</div>
 	);

@@ -7,9 +7,13 @@ import { Separator } from "../ui/separator";
 export default function Footer() {
 	return (
 		<footer className="bg-wallpaper py-10">
-			<div className="container bg-background p-5 rounded-4xl">
+			<div
+				className="container bg-background p-5 rounded-4xl"
+				data-aos="fade-up" // animate container from bottom
+			>
+				{/* Logo and links */}
 				<div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
-					<Link to="/">
+					<Link to="/" data-aos="fade-down">
 						<Image
 							src={logo}
 							className="max-w-25 lg:max-w-35"
@@ -18,8 +22,12 @@ export default function Footer() {
 					</Link>
 
 					<ul className="flex flex-wrap text-center justify-center gap-2 sm:gap-6">
-						{links.map((link) => (
-							<li key={link.name}>
+						{links.map((link, i) => (
+							<li
+								key={link.name}
+								data-aos="fade-up"
+								data-aos-delay={i * 90} // staggered delay for each link
+							>
 								<NavLink
 									to={link.href}
 									className={({ isActive }) =>
@@ -39,7 +47,11 @@ export default function Footer() {
 
 				<Separator />
 
-				<div className="flex flex-col sm:flex-row gap-3 items-center justify-between font-medium text-xs sm:text-sm">
+				{/* Footer bottom */}
+				<div
+					className="flex flex-col sm:flex-row gap-3 items-center justify-between font-medium text-xs sm:text-sm"
+					data-aos="fade-up"
+				>
 					<p>جميع الحقوق محفوظة - العواجــي</p>
 					<div>
 						<Link to="/privacy-policy">سيــاسة الخصوصية</Link> •{" "}

@@ -17,7 +17,7 @@ export default function SupportRequest() {
 		Icon: HandHeartIcon,
 	};
 
-	const fieldsTab1: AppFormField[] = [
+	const fields: AppFormField[] = [
 		{
 			name: "name",
 			label: "الاسم",
@@ -65,5 +65,12 @@ export default function SupportRequest() {
 		},
 	];
 
-	return <AppForm fields={[...fieldsTab1]} tabs={tabs} info={info} />;
+	return (
+		<AppForm
+			fields={fields}
+			tabs={tabs}
+			info={info}
+			route="/support-requests"
+		/>
+	);
 }

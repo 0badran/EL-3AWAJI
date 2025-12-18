@@ -68,5 +68,17 @@ export default function Newborn() {
 		},
 	];
 
-	return <AppForm fields={fields} tabs={tabs} info={info} />;
+	return (
+		<AppForm
+			fields={fields}
+			tabs={tabs}
+			info={info}
+			route="/newborns"
+			messages={{
+				title:
+					"ألف مبروك المولود، جعله الله من مواليد السعادة، وأقر به أعينكم، ورزقكم بره وصلاحه",
+				desc: "كما كما نود إبلاغك بأنه قد تم استلام طلبك ونعمل حاليًا على معالجته، ستصلك رسالة تأكيد أو تحديث قريبًا إن شاء الله عبر رقم الجوال المدخل",
+			}}
+		/>
+	);
 }

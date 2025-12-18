@@ -1,18 +1,25 @@
 import type { ImgHTMLAttributes } from "react";
-// import placeholder from "@/assets/placeholder.webp";
+import logo from "@/assets/images/logo.svg";
 
-type Props = {
-	fallback?: string;
-} & ImgHTMLAttributes<HTMLImageElement>;
-
-export default function Image({ fallback, ...props }: Props) {
+export default function Image({
+	...props
+}: ImgHTMLAttributes<HTMLImageElement>) {
 	return (
-		<img
-			{...props}
-			onError={(e) => {
-				e.currentTarget.onerror = null;
-				e.currentTarget.src = fallback || "#";
-			}}
-		/>
+		<div>
+			<img
+				loading="lazy"
+				{...props}
+				onError={(e) => {
+					const target = e.currentTarget;
+					target.onerror = null;
+					target.src = logo;
+					target.parentElement!.className =
+						"bg-gray-200 flex items-center justify-center " + target.className;
+					target.alt = "صورة افتراضية";
+					target.className = "object-contain";
+				}}
+				src={props.src || "fakebase"}
+			/>
+		</div>
 	);
 }

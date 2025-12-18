@@ -1,13 +1,8 @@
 import { Input } from "@/components/ui/input";
-import type { AnyFieldApi } from "@tanstack/react-form";
 import type { AppFormField } from "./AppForm";
 import FieldWrapper from "./FieldWrapper";
 
-export default function TextInputField({
-	field,
-}: {
-	field: AppFormField & AnyFieldApi;
-}) {
+export default function TextInputField({ field }: { field: AppFormField }) {
 	return (
 		<FieldWrapper field={field}>
 			<Input
@@ -16,9 +11,8 @@ export default function TextInputField({
 				type={field.type}
 				placeholder={field.placeholder}
 				required={field.isRequired}
-				value={field.state.value}
-				onBlur={field.handleBlur}
-				onChange={(e) => field.handleChange(e.target.value)}
+				value={field.value as string}
+				onChange={(e) => field.handleChange?.(e.target.value)}
 			/>
 		</FieldWrapper>
 	);

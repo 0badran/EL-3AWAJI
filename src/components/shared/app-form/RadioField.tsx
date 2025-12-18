@@ -1,12 +1,11 @@
 import { Checkbox } from "@/components/ui/checkbox";
-import type { AnyFieldApi } from "@tanstack/react-form";
 import type { AppFormField } from "./AppForm";
 import FieldWrapper from "./FieldWrapper";
 
 export default function RadioField({
 	field,
 }: {
-	field: AppFormField & AnyFieldApi;
+	field: AppFormField;
 }) {
 	return (
 		<FieldWrapper field={field}>
@@ -15,9 +14,9 @@ export default function RadioField({
 					<div className="flex items-center gap-2">
 						<Checkbox
 							className="data-[state=checked]:bg-[#0DD06F]"
-							checked={field.state.value === option.value}
+							checked={field.value === option.value}
 							onClick={(e) => {
-								field.handleChange(e.currentTarget.value);
+								field.handleChange?.(e.currentTarget.value);
 							}}
 							name={field.name}
 							value={option.value}
