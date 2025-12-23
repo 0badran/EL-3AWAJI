@@ -142,24 +142,19 @@ export default function AppForm({
 
 	return (
 		<>
-			<section
-				className="min-h-screen bg-wallpaper pt-10"
-				data-aos="fade-up"
-				data-aos-duration="1000"
-			>
+			<section className="min-h-screen bg-wallpaper pt-10" data-aos="fade-up">
 				<div className="bg-background rounded-xl relative container pt-5">
 					{/* Back Navigation */}
 					<button
 						className="cursor-pointer absolute top-10 z-50 right-15 group"
 						onClick={() => navigate(-1)}
 						data-aos="fade-left"
-						data-aos-duration="800"
 					>
 						<ArrowRight className="stroke-1 group-hover:stroke-2 transition-all group-hover:scale-110" />
 					</button>
 
 					{/* Header */}
-					<div data-aos="fade-up" data-aos-duration="1000" data-aos-delay={200}>
+					<div data-aos="fade-up" data-aos-delay={200}>
 						<IconWrapper color="wallpaper">
 							<info.Icon className="size-10 stroke-1" />
 						</IconWrapper>
@@ -174,7 +169,6 @@ export default function AppForm({
 						}}
 						className="lg:px-25 py-5"
 						data-aos="fade-up"
-						data-aos-duration="1000"
 						data-aos-delay={400}
 					>
 						<Tabs dir="rtl" defaultValue={tabs?.[0]?.id.toString()}>

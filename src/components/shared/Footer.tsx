@@ -6,7 +6,7 @@ import { Separator } from "../ui/separator";
 
 export default function Footer() {
 	return (
-		<footer className="bg-wallpaper py-10">
+		<footer className="bg-wallpaper py-10 mt-auto">
 			<div
 				className="container bg-background p-5 rounded-4xl"
 				data-aos="fade-up" // animate container from bottom

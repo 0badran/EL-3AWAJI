@@ -73,7 +73,7 @@ const familyServices = [
 		href: "newborn",
 	},
 	{
-		title: "تسجيل الأسرة.",
+		title: "تسجيل.",
 		desc: "سجل بياناتك وانضم إلى الأسرة إلكترونياً.",
 		icon: UsersRound,
 		button: "بدء التسجيل",

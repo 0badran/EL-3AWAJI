@@ -11,7 +11,7 @@ export default function FamilyRegistration() {
 	];
 
 	const info = {
-		title: "تسجيـل الأسـرة.",
+		title: "تسجيـل.",
 		desc: "من خلال هذه الخدمة يمكنكم التسجيل على الموقع خاصة بأفراد الأسرة",
 		Icon: UsersRoundIcon,
 	};

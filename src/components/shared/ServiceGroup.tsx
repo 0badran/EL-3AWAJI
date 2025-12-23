@@ -43,7 +43,6 @@ export default function ServiceGroup({
 					<div
 						className={`text-${align}`}
 						data-aos="fade-down" // animate title from top
-						data-aos-duration="1000"
 					>
 						<h3 className="font-medium text-lg mb-5">{label}</h3>
 						<h2 className="font-extrabold text-xl sm:text-2xl md:text-4xl">
@@ -51,11 +50,7 @@ export default function ServiceGroup({
 						</h2>
 					</div>
 					{showMoreLink ? (
-						<div
-							data-aos="fade-up"
-							data-aos-duration="1000"
-							data-aos-delay={200}
-						>
+						<div data-aos="fade-up" data-aos-delay={200}>
 							<ShowMoreButton href={showMoreLink} color="gray" />
 						</div>
 					) : null}
@@ -71,7 +66,6 @@ export default function ServiceGroup({
 									key={item.id}
 									data-aos="fade-up"
 									data-aos-delay={i * 100} // staggered delay for smooth entrance
-									data-aos-duration="800"
 									item={item}
 								/>
 						  ))}

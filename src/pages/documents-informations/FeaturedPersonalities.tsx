@@ -29,7 +29,6 @@ export default function FeaturedPersonalities() {
 			<section
 				className="container mt-5"
 				data-aos="fade-up"
-				data-aos-duration="1000"
 				data-aos-delay={200}
 			>
 				<AppBreadcrumb
@@ -45,7 +44,6 @@ export default function FeaturedPersonalities() {
 				<div
 					className="flex md:flex-row gap-4 flex-col justify-between items-center mt-5 mb-10"
 					data-aos="fade-up"
-					data-aos-duration="1000"
 					data-aos-delay={300}
 				>
 					<SectionHeader
@@ -53,11 +51,7 @@ export default function FeaturedPersonalities() {
 						desc="مجموعة من الوثائق الرسمية والتاريخية التي توثّق إنجازات ومناسبات العائلة .."
 					/>
 
-					<SearchInput
-						data-aos="fade-left"
-						data-aos-duration="1000"
-						data-aos-delay={400}
-					/>
+					<SearchInput data-aos="fade-left" data-aos-delay={400} />
 				</div>
 
 				{items?.length === 0 ? (
@@ -69,20 +63,12 @@ export default function FeaturedPersonalities() {
 					<div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 mt-10">
 						{isLoading
 							? Array.from({ length: 12 }).map((_, i) => (
-									<div
-										key={i}
-										data-aos="fade-up"
-										data-aos-delay={i * 90}
-									>
+									<div key={i} data-aos="fade-up" data-aos-delay={i * 90}>
 										<FeaturedPersonalitiesCardSkeleton />
 									</div>
 							  ))
 							: items?.map((item, i) => (
-									<div
-										key={i}
-										data-aos="fade-up"
-										data-aos-delay={i * 90}
-									>
+									<div key={i} data-aos="fade-up" data-aos-delay={i * 90}>
 										<FeaturedPersonalitiesCard item={item} />
 									</div>
 							  ))}

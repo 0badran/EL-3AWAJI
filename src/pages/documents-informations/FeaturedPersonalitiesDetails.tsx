@@ -38,11 +38,7 @@ export default function FeaturedPersonalitiesDetails() {
 				/>
 
 				{/* Header */}
-				<div
-					className="space-y-5 mt-10"
-					data-aos="fade-up"
-					data-aos-duration="1000"
-				>
+				<div className="space-y-5 mt-10" data-aos="fade-up">
 					<div className="flex justify-center items-center gap-4 font-extrabold">
 						<div className="flex items-center gap-1 text-gray text-xs">
 							<CalendarIcon size={12} className="stroke-3" />
@@ -61,7 +57,6 @@ export default function FeaturedPersonalitiesDetails() {
 				<div
 					className="max-w-sm rounded-4xl mb-10 mx-auto overflow-hidden"
 					data-aos="fade-up"
-					data-aos-duration="1000"
 					data-aos-delay={200}
 				>
 					<Image src={item?.photo} alt={item?.fullNameTitle} />
@@ -73,55 +68,3 @@ export default function FeaturedPersonalitiesDetails() {
 		</main>
 	);
 }
-
-// Sections exist in figma but not return from API
-
-/* 
-	// Social
-	<div
-		className="flex flex-col items-center mt-14 space-y-4"
-		data-aos="fade-up"
-		data-aos-duration="1000"
-		data-aos-delay={1200}
-	>
-		<p className="font-medium text-gray">شارك هذا المقال على</p>
-		<div className="flex gap-3 ">
-			<Link
-				to={"#"}
-				className="bg-gray hover:bg-gray/90 rounded-full text-white p-2"
-			>
-				<FacebookIcon className="size-4" />
-			</Link>
-			<Link
-				to={"#"}
-				className="bg-gray hover:bg-gray/90 rounded-full text-white p-2"
-			>
-				<InstagramIcon className="size-4" />
-			</Link>
-			<Link
-				to={"#"}
-				className="bg-gray hover:bg-gray/90 rounded-full text-white p-2"
-			>
-				<TiktokIcon className="size-4" />
-			</Link>
-			<Link
-				to={"#"}
-				className="bg-gray hover:bg-gray/90 rounded-full text-white p-2"
-			>
-				<TwitterIcon className="size-4" />
-			</Link>
-			<Link
-				to={"#"}
-				className="bg-gray hover:bg-gray/90 rounded-full text-white p-2"
-			>
-				<LinkedinIcon className="size-4" />
-			</Link>
-			<Link
-				to={"#"}
-				className="bg-gray hover:bg-gray/90 rounded-full text-white p-2"
-			>
-				<SnapchatIcon className="size-4" />
-			</Link>
-		</div>
-	</div>;
-*/

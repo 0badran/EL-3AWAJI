@@ -17,7 +17,7 @@ export function AppBreadcrumb({
 	items: { label: string; href: string }[];
 }) {
 	return (
-		<Breadcrumb data-aos="fade-down" data-aos-duration="1000">
+		<Breadcrumb data-aos="fade-down">
 			<BreadcrumbList>
 				<BreadcrumbItem>
 					<BreadcrumbLink asChild>

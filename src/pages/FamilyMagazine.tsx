@@ -9,6 +9,7 @@ import ServiceGroup from "@/components/shared/ServiceGroup";
 import useAppFetch from "@/hooks/use-app-fetch";
 import type { DataItem, Gallery } from "@/types";
 import { useSearchParams } from "react-router";
+import Loading from "./Loading";
 
 export default function FamilyMagazine() {
 	const [searchParams] = useSearchParams();
@@ -28,25 +29,28 @@ export default function FamilyMagazine() {
 	return (
 		<main className="space-y-20">
 			<Navbar />
-			<ImageHeroWrapper className="relative" src={gallery?.image}>
-				<div
-					className="absolute flex flex-col md:flex-row justify-between gap-3 md:items-end bottom-10 inset-x-0 w-full container"
-					data-aos="fade-up"
-					data-aos-duration="1000"
-					data-aos-delay={200}
-				>
-					<SectionHeader
-						split
-						title={gallery?.title ?? "مجلة العائلة !"}
-						desc={
-							gallery?.description ??
-							"مجلة العائلة هي نافذة إعلامية مخصّصة لعرض المحتوى الخاص بالعائلة..."
-						}
-					/>
-					<SearchInput />
-				</div>
-			</ImageHeroWrapper>
-			{!events || events?.length === 0 ? (
+			{!gallery ? (
+				<Loading />
+			) : (
+				<ImageHeroWrapper className="relative" src={gallery?.image}>
+					<div
+						className="absolute flex flex-col md:flex-row justify-between gap-3 md:items-end bottom-10 inset-x-0 w-full container"
+						data-aos="fade-up"
+						data-aos-delay={200}
+					>
+						<SectionHeader
+							split
+							title={gallery?.title ?? "مجلة العائلة !"}
+							desc={
+								gallery?.description ??
+								"مجلة العائلة هي نافذة إعلامية مخصّصة لعرض المحتوى الخاص بالعائلة..."
+							}
+						/>
+						<SearchInput />
+					</div>
+				</ImageHeroWrapper>
+			)}
+			{events?.length === 0 ? (
 				<EmptyCard
 					title="لا يوجد فعاليات ومناسبات حاليآ !"
 					desc="سيتم إضافتها في أقرب وقت"

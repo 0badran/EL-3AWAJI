@@ -27,7 +27,6 @@ export default function ShowMoreButton({
 				)}
 				// Animate the button on scroll
 				data-aos="fade-up"
-				data-aos-duration="800"
 			>
 				<span className="text-gray font-extrabold text-nowrap text-xs sm:text-base">
 					شــاهد المزيــــــد

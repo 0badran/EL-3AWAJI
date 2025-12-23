@@ -46,7 +46,6 @@ export default function MessageVision() {
 				<div
 					className="flex md:flex-row flex-col gap-4 justify-between items-center mt-5 mb-10"
 					data-aos="fade-up"
-					data-aos-duration="1000"
 				>
 					<SectionHeader
 						title="الرسالة والرؤية. !"
@@ -59,7 +58,7 @@ export default function MessageVision() {
 				{/* Vision Section */}
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center mb-30">
 					{/* Image */}
-					<div data-aos="fade-right" data-aos-duration="1000">
+					<div data-aos="fade-right">
 						<Image
 							src={data?.vision_image}
 							alt={data?.vision_title}
@@ -73,7 +72,6 @@ export default function MessageVision() {
 					<div
 						className="text-right space-y-4"
 						data-aos="fade-left"
-						data-aos-duration="1000"
 						data-aos-delay={200}
 					>
 						<Button className="px-4 py-1 rounded-full bg-gradient w-fit ml-auto">
@@ -91,11 +89,7 @@ export default function MessageVision() {
 				{/* Message Section */}
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 					{/* Text */}
-					<div
-						className="text-right space-y-4"
-						data-aos="fade-right"
-						data-aos-duration="1000"
-					>
+					<div className="text-right space-y-4" data-aos="fade-right">
 						<Button className="px-4 py-1 rounded-full bg-gradient w-fit ml-auto">
 							الرسالة
 						</Button>
@@ -108,11 +102,7 @@ export default function MessageVision() {
 					</div>
 
 					{/* Image */}
-					<div
-						data-aos="fade-left"
-						data-aos-duration="1000"
-						data-aos-delay={200}
-					>
+					<div data-aos="fade-left" data-aos-delay={200}>
 						<Image
 							src={data?.message_image}
 							alt={data?.message_title}

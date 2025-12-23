@@ -18,7 +18,7 @@ export default function Navbar({ shadow = true }: { shadow?: boolean }) {
 			>
 				{/* Desktop Navigation Links (Center) */}
 				<nav className="flex min-h-20 md:min-h-30 gap-3 items-center justify-between container">
-					<Link to="/" data-aos="fade-down" data-aos-duration="1000">
+					<Link to="/" data-aos="fade-down">
 						<Image
 							src={logo}
 							className="max-w-25 lg:max-w-35"

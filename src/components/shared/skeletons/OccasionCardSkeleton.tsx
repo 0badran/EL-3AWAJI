@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function OccasionCardSkeleton() {
 	return (
-		<div className="animate-pulse border p-6">
+		<div className="animate-pulse bg-accent rounded-lg border p-6">
 			{/* Image */}
 			<Skeleton className="w-full aspect-square mb-4 rounded-lg" />
 

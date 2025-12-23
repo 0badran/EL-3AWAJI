@@ -8,7 +8,7 @@ export default function FamilyNewsSection() {
 				title="آخر أخبار العائلة !"
 				desc="تابع آخر المناسبات والأخبار الخاصة بأفراد العائلة."
 			/>
-			<ShowMoreButton href="/family-news" color="gray" />
+			<ShowMoreButton href="/news" color="gray" />
 		</section>
 	);
 }

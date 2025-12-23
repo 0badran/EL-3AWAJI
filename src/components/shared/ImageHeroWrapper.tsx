@@ -14,7 +14,7 @@ export default function ImageHeroWrapper({
 	return (
 		<section
 			className={cn(
-				"h-[calc(100vh-80px)] md:h-[calc(100vh-120px)]",
+				"h-[calc(100vh-80px)] text-white md:h-[calc(100vh-120px)]",
 				isError && "bg-gradient",
 				className
 			)}

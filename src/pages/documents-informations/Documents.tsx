@@ -26,7 +26,6 @@ export default function Documents() {
 				<div
 					className="absolute flex flex-col md:flex-row justify-between gap-3 md:items-end bottom-10 inset-x-0 w-full container"
 					data-aos="fade-up"
-					data-aos-duration="1000"
 					data-aos-delay={200}
 				>
 					{/* Text section */}

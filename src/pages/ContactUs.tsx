@@ -38,7 +38,6 @@ export default function ContactUs() {
 					<div
 						className="text-white space-y-3"
 						data-aos="fade-left"
-						data-aos-duration="1000"
 						data-aos-delay="200"
 					>
 						<div className="text-lg flex gap-2 justify-end items-center lg:text-2xl font-semibold">

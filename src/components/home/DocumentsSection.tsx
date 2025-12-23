@@ -40,7 +40,6 @@ export default function DocumentsSection({ page }: { page?: boolean }) {
 								key={i}
 								data-aos="fade-up"
 								data-aos-delay={i * 100}
-								data-aos-duration="800"
 							>
 								<DocumentCard
 									{...item}

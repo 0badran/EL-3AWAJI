@@ -19,7 +19,6 @@ export default function SectionHeader({
 			className={cn(`text-${align}`, className)}
 			// Animate section header on scroll
 			data-aos="fade-down"
-			data-aos-duration="1000"
 		>
 			<h3 className="font-extrabold text-xl md:text-2xl lg:text-4xl 2xl:text-6xl mb-3 md:mb-5">
 				{split ? (

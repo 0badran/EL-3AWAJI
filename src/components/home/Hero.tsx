@@ -35,7 +35,6 @@ export default function Hero({ gallery }: { gallery?: Gallery[] }) {
 				<div
 					className="absolute bottom-10 inset-x-0 w-full container"
 					data-aos="fade-up"
-					data-aos-duration="1000"
 					data-aos-delay={200}
 				>
 					<SectionHeader
@@ -105,11 +104,7 @@ export default function Hero({ gallery }: { gallery?: Gallery[] }) {
 				<CarouselContent>
 					{gallery?.map((item, index) => (
 						<CarouselItem key={index}>
-							<ImageHeroWrapper
-								src={item.image}
-								data-aos="fade-in"
-								data-aos-duration="1000"
-							>
+							<ImageHeroWrapper src={item.image} data-aos="fade-in">
 								<SectionHeader
 									title={item.title}
 									desc={item.description}

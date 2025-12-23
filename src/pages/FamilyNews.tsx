@@ -9,6 +9,7 @@ import ServiceGroup from "@/components/shared/ServiceGroup";
 import useAppFetch from "@/hooks/use-app-fetch";
 import type { DataItem, NewsData } from "@/types";
 import { useSearchParams } from "react-router";
+import Loading from "./Loading";
 
 export default function FamilyNews() {
 	const [searchParams] = useSearchParams();
@@ -48,26 +49,28 @@ export default function FamilyNews() {
 	return (
 		<main className="space-y-20">
 			<Navbar />
-
-			{/* Hero Section */}
-			<ImageHeroWrapper src={gallery?.image} className="relative">
-				<div
-					className="absolute flex flex-col md:flex-row justify-between gap-3 md:items-end bottom-10 inset-x-0 w-full container"
-					data-aos="fade-up"
-					data-aos-duration="1000"
-					data-aos-delay={200}
-				>
-					<SectionHeader
-						split
-						title={gallery?.title ?? "أخبار العائلة !"}
-						desc={
-							gallery?.description ??
-							"من خلال هذه الصفحة يمكنكم متابعة آخر المستجدات والمناسبات والأحداث الخاصة بأفراد العائلة."
-						}
-					/>
-					<SearchInput />
-				</div>
-			</ImageHeroWrapper>
+			{!gallery ? (
+				<Loading />
+			) : (
+				//Hero Section
+				<ImageHeroWrapper src={gallery?.image} className="relative">
+					<div
+						className="absolute flex flex-col md:flex-row justify-between gap-3 md:items-end bottom-10 inset-x-0 w-full container"
+						data-aos="fade-up"
+						data-aos-delay={200}
+					>
+						<SectionHeader
+							split
+							title={gallery?.title ?? "أخبار العائلة !"}
+							desc={
+								gallery?.description ??
+								"من خلال هذه الصفحة يمكنكم متابعة آخر المستجدات والمناسبات والأحداث الخاصة بأفراد العائلة."
+							}
+						/>
+						<SearchInput />
+					</div>
+				</ImageHeroWrapper>
+			)}
 			{data?.length === 0 ? (
 				<EmptyCard
 					title="لا يوجد اخبار العائلة حاليآ !"
