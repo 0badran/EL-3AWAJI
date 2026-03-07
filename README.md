@@ -6,7 +6,7 @@ The digital family platform that immortalizes memories, facilitates communicatio
 
 ## 🚩 Technologies Used
 
-- **Frontend:** HTML, CSS, JavaScript (React)
+- **Frontend:** HTML, CSS, TypeScript (React)
 
 - **Backend:** PHP, Laravel
 
