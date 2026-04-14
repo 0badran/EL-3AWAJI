@@ -5,7 +5,7 @@ import { MessageCircleMoreIcon } from "lucide-react";
 export default function ContactUsForm() {
 	const fields: AppFormField[] = [
 		{
-			name: "applicant_name",
+			name: "name",
 			tabId: 1,
 			type: "text",
 			label: "اسم مقدم الطلب",
@@ -13,7 +13,7 @@ export default function ContactUsForm() {
 			placeholder: "أكتب اسم مقدم الطلب هنــا ...",
 		},
 		{
-			name: "applicant_phone",
+			name: "phone",
 			tabId: 1,
 			type: "tel",
 			label: "رقم التواصل",
@@ -29,7 +29,7 @@ export default function ContactUsForm() {
 			placeholder: "أكتب الرسالة هنــا ...",
 		},
 	];
-	
+
 	return (
 		<AppForm
 			fields={fields}
@@ -38,6 +38,11 @@ export default function ContactUsForm() {
 				title: "طلب التواصل.",
 				desc: "تتيح هذه الخدمة لالفراد العائلة طلب التواصل مع المختصين لإلدارة الموقع",
 				Icon: MessageCircleMoreIcon,
+			}}
+			route="/contact-requests"
+			messages={{
+				title: "تم استلام طلبك بنجاح ..",
+				desc: "تم استلام طلبك بنجاح، وسيتم دراسته والتواصل معك قريبًا إن شاء الله عبر رقم الجوال المدخل لتحديثكم عن حالة الطلب",
 			}}
 		/>
 	);

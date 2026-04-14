@@ -38,6 +38,14 @@ export default function Obituary() {
 			],
 		},
 		{
+			name: "date",
+			tabId: 1,
+			type: "date",
+			isRequired: true,
+			label: "التاريخ",
+			placeholder: "اختار التاريخ هنــا ...",
+		},
+		{
 			name: "city",
 			tabId: 1,
 			type: "text",
@@ -143,6 +151,12 @@ export default function Obituary() {
 				title: "نعي",
 				desc: "من خالل هذه الخدمة يمكنكم طلب ابالغ وفاة ألحد أفراد االسرة.",
 				Icon: UserRoundMinus,
+			}}
+			route="/obituaries"
+			messages={{
+				title:
+					"أحر التعازي وأصدق المواساة في فقيدكم. نسأل الله أن يتغمده بواسع رحمته ويسكنه فسيح جناته، ويلهمكم الصبر والسلوان إنا لله وإنا إليه راجعون",
+				desc: "كما نود إبلاغك بأنه قد تم استلام طلبك ونعمل حاليًا على معالجته، ستصلك رسالة تأكيد أو تحديث قريبًا إن شاء الله عبر رقم الجوال المدخل.",
 			}}
 		/>
 	);

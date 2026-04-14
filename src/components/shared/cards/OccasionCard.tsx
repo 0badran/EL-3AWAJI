@@ -1,29 +1,40 @@
-export default function OccasionCard() {
+import type { DataItem } from "@/types";
+import Image from "../Image";
+import type { HTMLAttributes } from "react";
+
+export default function OccasionCard({
+	item,
+	...props
+}: HTMLAttributes<HTMLDivElement> & { item: DataItem }) {
 	return (
-		<div>
-			{/* Image Placeholder */}
-			<div className="w-full h-70 md:h-85 bg-gray-200 rounded-xl mb-4"></div>
+		<div {...props}>
+			<Image
+				src={item.image || item.images?.[0]}
+				alt={item.title}
+				className="w-full aspect-square mb-4 rounded-lg"
+			/>
 
 			{/* Info Row */}
-			<div className="flex items-center gap-3 text-gray text-xs mb-3">
+			<div className="flex items-center gap-3 text-[#999999] font-extrabold text-xs mb-3">
 				<span className="flex items-center gap-1">
-					<span>⏱</span>
-					مساء الخميس 20 ربيع الثاني 1447هـ
+					<span>◔</span>
+					{item.date}
 				</span>
 
 				<span className="flex items-center gap-1">
-					<span>👁</span>
-					12
+					<span>⏱</span>
+					{item.since}
 				</span>
 			</div>
 
 			{/* Title */}
-			<h3 className="font-bold text-lg mb-2">زواج محمد بن عبدالله بن راشد !</h3>
+			<h3 className="font-bold text-lg mb-2">{item.title}</h3>
 
 			{/* Description */}
-			<p className="text-sm font-medium">
-				نسأل الله أن يبارك لهما ويجمع بينهما في خير..
-			</p>
+			<div
+				className="text-sm font-medium line-clamp-1"
+				dangerouslySetInnerHTML={{ __html: item.words }}
+			/>
 		</div>
 	);
 }

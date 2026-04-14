@@ -4,31 +4,26 @@ import {
 	CardFooter,
 	CardHeader,
 } from "@/components/ui/card";
-import { PersonStandingIcon } from "lucide-react";
+import type { DocumentItem } from "@/types";
 import DownloadButton from "../DownloadButton";
-import IconWrapper from "../IconWrapper";
+import Image from "../Image";
 
-export default function FamilyDocumentsCard() {
+export default function FamilyDocumentsCard({ item }: { item: DocumentItem }) {
 	return (
 		<Card className="bg-wallpaper rounded-4xl">
 			<CardHeader>
 				<div className="flex justify-between items-center text-gray">
-					<IconWrapper>
-						<PersonStandingIcon className="size-10 stroke-1" />
-					</IconWrapper>
-					<p className="text-xs font-medium">الثلاثــاء, 10 ينـاير 2025</p>
+					<Image src={item.image} className="size-15 rounded-2xl" />
+					<p className="text-xs font-medium">{item.date}</p>
 				</div>
 			</CardHeader>
 			<CardContent>
-				<h2 className="font-bold text-2xl mb-6">عائلة السديري</h2>
-				<p className="text-gray leading-8">
-					عائلة معروفة بتاريخها وامتدادها الاجتماعي وبروز عدد من الشخصيات
-					المؤثرة عبر أجيال متعددة.
-				</p>
+				<h2 className="font-bold text-2xl mb-6 line-clamp-1">{item.name}</h2>
+				<p className="text-gray leading-8 line-clamp-2">{item.description}</p>
 			</CardContent>
 
 			<CardFooter className="mt-auto">
-				<DownloadButton />
+				<DownloadButton route={`/documents/${item.id}/download`} />
 			</CardFooter>
 		</Card>
 	);

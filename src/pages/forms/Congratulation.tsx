@@ -67,5 +67,16 @@ export default function Congratulation() {
 		},
 	];
 
-	return <AppForm fields={fields} tabs={tabs} info={info} />;
+	return (
+		<AppForm
+			fields={fields}
+			tabs={tabs}
+			info={info}
+			route="/congratulations"
+			messages={{
+				title: "ألف مبروك، نسأل الله أن يديم عليكم الأفراح والمسرات",
+				desc: "كما نود إبلاغك بأنه قد تم استلام طلبك ونعمل حاليًا على معالجته، ستصلك رسالة تأكيد أو تحديث قريبًا إن شاء الله عبر رقم الجوال المدخل",
+			}}
+		/>
+	);
 }

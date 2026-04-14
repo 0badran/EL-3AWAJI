@@ -1,22 +1,18 @@
-import { Dialog, DialogContent } from "@radix-ui/react-dialog";
-import type { AnyFieldApi } from "@tanstack/react-form";
+import { Button } from "@/components/ui/button";
 import {
 	CheckCircle2Icon,
 	CloudUploadIcon,
 	Eye,
 	ImageIcon,
 	Trash2,
+	X,
 } from "lucide-react";
-import { useState } from "react";
+import { Activity, useState } from "react";
 import type { AppFormField } from "./AppForm";
 import FieldWrapper from "./FieldWrapper";
 
-export default function FileInputField({
-	field,
-}: {
-	field: AppFormField & AnyFieldApi;
-}) {
-	const files = (field.state.value as File[]) ?? [];
+export default function FileInputField({ field }: { field: AppFormField }) {
+	const files = (field.value as File[]) ?? [];
 	const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 
 	// Determine possible file types from accept attribute
@@ -29,7 +25,7 @@ export default function FileInputField({
 
 	const handleRemoveFile = (index: number) => {
 		const updatedFiles = files.filter((_, i) => i !== index);
-		field.handleChange(updatedFiles);
+		field.handleChange?.(updatedFiles);
 	};
 
 	return (
@@ -61,12 +57,14 @@ export default function FileInputField({
 					>
 						<div className="flex items-center gap-2">
 							<button
+								type="button"
 								className="bg-destructive/10 rounded-full p-1 md:p-2 lg:p-3 cursor-pointer"
 								onClick={() => handleRemoveFile(index)}
 							>
 								<Trash2 className="stroke-1 text-destructive size-4" />
 							</button>
 							<button
+								type="button"
 								onClick={() => setPreviewIndex(index)}
 								className="bg-background rounded-full p-1 md:p-2 lg:p-3 cursor-pointer"
 							>
@@ -75,12 +73,14 @@ export default function FileInputField({
 						</div>
 
 						<div className="flex items-center gap-3">
-							<div className="spacy-y-3 text-end">
+							<div className="spacy-y-3">
 								<h3 className="font-extrabold text-gray text-xs flex items-center gap-1">
 									<CheckCircle2Icon className="size-4 fill-green text-background" />
-									{name}
+									<p className="truncate max-w-30">{name}</p>
 								</h3>
-								<p className="font-semibold text-gray-600 text-xs">{type}</p>
+								<p className="font-semibold text-gray-600 text-xs indent-5">
+									{type}
+								</p>
 							</div>
 							<div className="bg-gray rounded-full p-1 md:p-2 lg:p-3">
 								<ImageIcon className="stroke-1 rounded-full size-4 fill-white" />
@@ -97,40 +97,49 @@ export default function FileInputField({
 				type="file"
 				required={field.isRequired}
 				multiple
-				onBlur={field.handleBlur}
 				onChange={(e) => {
 					const newFiles = Array.from(e.target.files!);
 					const updatedFiles = [...files, ...newFiles];
-					field.handleChange(updatedFiles);
+					field.handleChange?.(updatedFiles);
 				}}
 				className="sr-only"
 				accept={field.accept}
 			/>
 
 			{/* Preview Modal */}
-			<Dialog
-				open={previewIndex !== null}
-				onOpenChange={(open) => !open && setPreviewIndex(null)}
-			>
-				<DialogContent className="max-w-3xl p-4">
-					{previewIndex !== null &&
-						(() => {
-							// Get the file to preview
-							const file = files[previewIndex];
-							const previewUrl = URL.createObjectURL(file);
-							const type = file.name.split(".").pop()?.toLowerCase();
-							return type === "pdf" ? (
-								<iframe src={previewUrl} className="w-full h-100 rounded-xl" />
-							) : (
-								<img
-									src={previewUrl}
-									alt="preview"
-									className="w-full h-100 rounded-xl"
-								/>
-							);
-						})()}
-				</DialogContent>
-			</Dialog>
+			<Activity mode={previewIndex !== null ? "visible" : "hidden"}>
+				{previewIndex !== null &&
+					(() => {
+						// Get the file to preview
+						const file = files[previewIndex];
+						const previewUrl = URL.createObjectURL(file);
+						const type = file.name.split(".").pop()?.toLowerCase();
+						return (
+							<div className="relative">
+								<Button
+									type="button"
+									size="icon"
+									onClick={() => setPreviewIndex(null)}
+									className="absolute top-3 right-5 bg-gray/80 hover:bg-gray/50 cursor-pointer rounded-full"
+								>
+									<X />
+								</Button>
+								{type === "pdf" ? (
+									<iframe
+										src={previewUrl}
+										className="w-full h-100 rounded-xl"
+									/>
+								) : (
+									<img
+										src={previewUrl}
+										alt="preview"
+										className="w-full h-100 rounded-xl"
+									/>
+								)}
+							</div>
+						);
+					})()}
+			</Activity>
 		</FieldWrapper>
 	);
 }

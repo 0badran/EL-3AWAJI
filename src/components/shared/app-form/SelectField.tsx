@@ -6,20 +6,15 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import type { AnyFieldApi } from "@tanstack/react-form";
 import type { AppFormField } from "./AppForm";
 import FieldWrapper from "./FieldWrapper";
 
-export default function SelectField({
-	field,
-}: {
-	field: AppFormField & AnyFieldApi;
-}) {
+export default function SelectField({ field }: { field: AppFormField }) {
 	return (
 		<FieldWrapper field={field}>
 			<Select
-				value={field.state.value}
-				onValueChange={(v) => field.handleChange(v)}
+				value={field.value as string}
+				onValueChange={(v) => field.handleChange?.(v)}
 			>
 				<SelectTrigger className="w-full">
 					<SelectValue placeholder={field.placeholder} />
@@ -32,7 +27,7 @@ export default function SelectField({
 							value={option.value}
 							className={cn(
 								"p-3 rounded-full text-gray my-2 bg-wallpaper",
-								field.state.value === option.value &&
+								field.value === option.value &&
 									"bg-blue/10! text-blue! font-extrabold!"
 							)}
 						>
